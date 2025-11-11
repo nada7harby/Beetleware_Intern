@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Values, Types, and Variables - Complete Guide</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .tldr {
+            background-color: var(--light);
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .tldr h2 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+        
+        .toc {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .toc h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            column-count: 2;
+        }
+        
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .toc a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .toc a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .definition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .definition-card {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .definition-card h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-keyword {
+            color: #f92672;
+        }
+        
+        .code-string {
+            color: #e6db74;
+        }
+        
+        .code-number {
+            color: #ae81ff;
+        }
+        
+        .code-boolean {
+            color: #ae81ff;
+        }
+        
+        .code-null {
+            color: #ae81ff;
+        }
+        
+        .code-operator {
+            color: #f92672;
+        }
+        
+        .example {
+            background-color: #f5f5f5;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .example h4 {
+            margin-top: 0;
+            color: var(--dark);
+        }
+        
+        .exercise {
+            background-color: #f0f8ff;
+            border: 1px solid var(--secondary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .exercise h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+        
+        .drill-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .drill-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .drill-answer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd;
+            display: none;
+        }
+        
+        .drill-answer.show {
+            display: block;
+        }
+        
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: var(--primary);
+        }
+        
+        .toggle-btn {
+            background-color: var(--warning);
+        }
+        
+        .toggle-btn:hover {
+            background-color: #e67e22;
+        }
+        
+        .success {
+            color: var(--success);
+        }
+        
+        .danger {
+            color: var(--danger);
+        }
+        
+        .warning {
+            color: var(--warning);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .checklist {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .checklist h3 {
+            margin-top: 0;
+        }
+        
+        .checklist ul {
+            list-style-type: none;
+        }
+        
+        .checklist li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+        
+        .cheatsheet {
+            background-color: #2d2d2d;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid #ddd;
+            color: #777;
+        }
+        
+        @media (max-width: 768px) {
+            .toc ul {
+                column-count: 1;
+            }
+            
+            .definition-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>JavaScript Values, Types, and Variables</h1>
+            <p class="tagline">A comprehensive guide to understanding JavaScript's fundamental building blocks</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tldr">
+            <h2>TL;DR - Quick Summary</h2>
+            <p>JavaScript has 7 primitive types (string, number, boolean, null, undefined, symbol, bigint) and reference types (objects). Variables can be declared with <code>var</code>, <code>let</code>, or <code>const</code>, each with different scoping rules. JavaScript automatically converts between types (coercion), which can lead to unexpected results if not understood properly.</p>
+        </div>
+        
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#quick-definitions">Quick Definitions</a></li>
+                <li><a href="#primitives">Primitives</a></li>
+                <li><a href="#type-coercion">Type Coercion</a></li>
+                <li><a href="#variables">let / const / var</a></li>
+                <li><a href="#hoisting">Hoisting</a></li>
+                <li><a href="#coercion-drills">Coercion Drills</a></li>
+                <li><a href="#refactor-exercise">Refactor Exercise</a></li>
+                <li><a href="#common-pitfalls">Common Pitfalls</a></li>
+                <li><a href="#typescript-note">TypeScript Note</a></li>
+                <li><a href="#cheatsheet">Cheat Sheet</a></li>
+            </ul>
+        </div>
+        
+        <section id="quick-definitions">
+            <h2>Quick Definitions</h2>
+            <div class="definition-grid">
+                <div class="definition-card">
+                    <h4>Value</h4>
+                    <p>A piece of data that can be stored in a variable or passed to a function.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Type</h4>
+                    <p>The category of data that determines what operations can be performed on it.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Primitive</h4>
+                    <p>Basic data types that are immutable and stored directly in memory.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Reference Type</h4>
+                    <p>Objects (including arrays and functions) that are stored by reference.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Type Coercion</h4>
+                    <p>Automatic conversion of values from one type to another.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Hoisting</h4>
+                    <p>JavaScript's behavior of moving declarations to the top of their scope.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="primitives">
+            <h2>Primitives</h2>
+            <p>JavaScript has 7 primitive data types:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>string</code></td>
+                        <td>Textual data</td>
+                        <td><code>"Hello"</code>, <code>'World'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>number</code></td>
+                        <td>Numeric values (both integer and floating-point)</td>
+                        <td><code>42</code>, <code>3.14</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>boolean</code></td>
+                        <td>Logical values</td>
+                        <td><code>true</code>, <code>false</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>null</code></td>
+                        <td>Intentional absence of any value</td>
+                        <td><code>null</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>undefined</code></td>
+                        <td>Variable that has been declared but not assigned</td>
+                        <td><code>undefined</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>symbol</code></td>
+                        <td>Unique and immutable value</td>
+                        <td><code>Symbol('id')</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bigint</code></td>
+                        <td>Arbitrary precision integers</td>
+                        <td><code>123n</code></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Primitive Behavior</h3>
+            <p>Primitives are immutable and compared by value:</p>
+            
+            <div class="code-block">
+<span class="code-keyword">let</span> a = <span class="code-string">"hello"</span>;
+<span class="code-keyword">let</span> b = a; <span class="code-comment">// b gets a copy of the value</span>
+a = <span class="code-string">"world"</span>;
+console.log(a); <span class="code-comment">// "world"</span>
+console.log(b); <span class="code-comment">// "hello" (unchanged)</span>
+
+<span class="code-keyword">let</span> x = <span class="code-number">5</span>;
+<span class="code-keyword">let</span> y = <span class="code-number">5</span>;
+console.log(x === y); <span class="code-comment">// true (compared by value)</span>
+            </div>
+        </section>
+        
+        <section id="type-coercion">
+            <h2>Type Coercion</h2>
+            <p>JavaScript automatically converts values between types in certain contexts, which can lead to unexpected results.</p>
+            
+            <h3>Implicit Coercion Rules</h3>
+            <ul>
+                <li>When using <code>+</code> with strings and numbers, numbers are converted to strings</li>
+                <li>When using other math operators (<code>-</code>, <code>*</code>, <code>/</code>), strings are converted to numbers</li>
+                <li>In boolean contexts (if statements, logical operators), values are converted to booleans</li>
+                <li><code>null</code> and <code>undefined</code> are equal to each other (<code>==</code>) but not to any other value</li>
+            </ul>
+            
+            <div class="example">
+                <h4>Examples of Type Coercion</h4>
+                <div class="code-block">
+console.log(<span class="code-string">'5'</span> + <span class="code-number">3</span>); <span class="code-comment">// "53" (number to string)</span>
+console.log(<span class="code-string">'5'</span> - <span class="code-number">3</span>); <span class="code-comment">// 2 (string to number)</span>
+console.log(<span class="code-string">'5'</span> * <span class="code-string">'2'</span>); <span class="code-comment">// 10 (strings to numbers)</span>
+console.log(!<span class="code-string">''</span>); <span class="code-comment">// true (empty string to boolean)</span>
+console.log(!!<span class="code-string">'hello'</span>); <span class="code-comment">// true (non-empty string to boolean)</span>
+console.log(<span class="code-null">null</span> == <span class="code-null">undefined</span>); <span class="code-comment">// true</span>
+console.log(<span class="code-null">null</span> == <span class="code-number">0</span>); <span class="code-comment">// false</span>
+                </div>
+            </div>
+        </section>
+        
+        <section id="variables">
+            <h2>let / const / var</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>var</th>
+                        <th>let</th>
+                        <th>const</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Scope</td>
+                        <td>Function scope</td>
+                        <td>Block scope</td>
+                        <td>Block scope</td>
+                    </tr>
+                    <tr>
+                        <td>Hoisting</td>
+                        <td>Yes (initialized as undefined)</td>
+                        <td>Yes (not initialized - TDZ)</td>
+                        <td>Yes (not initialized - TDZ)</td>
+                    </tr>
+                    <tr>
+                        <td>Reassignment</td>
+                        <td>Allowed</td>
+                        <td>Allowed</td>
+                        <td>Not allowed</td>
+                    </tr>
+                    <tr>
+                        <td>Redeclaration</td>
+                        <td>Allowed</td>
+                        <td>Not allowed</td>
+                        <td>Not allowed</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Examples</h3>
+            
+            <div class="code-block">
+<span class="code-comment">// var - function scoped, hoisted</span>
+<span class="code-keyword">function</span> varExample() {
+    console.log(x); <span class="code-comment">// undefined (hoisted)</span>
+    <span class="code-keyword">var</span> x = <span class="code-number">5</span>;
+    <span class="code-keyword">if</span> (<span class="code-boolean">true</span>) {
+        <span class="code-keyword">var</span> y = <span class="code-number">10</span>;
+    }
+    console.log(y); <span class="code-comment">// 10 (not block scoped)</span>
+}
+
+<span class="code-comment">// let - block scoped, temporal dead zone</span>
+<span class="code-keyword">function</span> letExample() {
+    <span class="code-comment">// console.log(z); // ReferenceError (TDZ)</span>
+    <span class="code-keyword">let</span> z = <span class="code-number">5</span>;
+    <span class="code-keyword">if</span> (<span class="code-boolean">true</span>) {
+        <span class="code-keyword">let</span> w = <span class="code-number">10</span>;
+    }
+    <span class="code-comment">// console.log(w); // ReferenceError (block scoped)</span>
+}
+
+<span class="code-comment">// const - block scoped, cannot be reassigned</span>
+<span class="code-keyword">const</span> PI = <span class="code-number">3.14</span>;
+<span class="code-comment">// PI = 3.14159; // TypeError</span>
+
+<span class="code-comment">// But const objects can have properties modified</span>
+<span class="code-keyword">const</span> person = { name: <span class="code-string">"John"</span> };
+person.name = <span class="code-string">"Jane"</span>; <span class="code-comment">// Allowed</span>
+<span class="code-comment">// person = { name: "Bob" }; // TypeError</span>
+            </div>
+        </section>
+        
+        <section id="hoisting">
+            <h2>Hoisting (At a Glance)</h2>
+            <p>JavaScript moves variable and function declarations to the top of their scope during compilation.</p>
+            
+            <div class="code-block">
+<span class="code-comment">// This works due to hoisting</span>
+console.log(hoistedVar); <span class="code-comment">// undefined</span>
+<span class="code-keyword">var</span> hoistedVar = <span class="code-number">5</span>;
+
+<span class="code-comment">// This is equivalent to:</span>
+<span class="code-keyword">var</span> hoistedVar;
+console.log(hoistedVar); <span class="code-comment">// undefined</span>
+hoistedVar = <span class="code-number">5</span>;
+
+<span class="code-comment">// let/const are hoisted but not initialized (Temporal Dead Zone)</span>
+<span class="code-comment">// console.log(hoistedLet); // ReferenceError</span>
+<span class="code-keyword">let</span> hoistedLet = <span class="code-number">10</span>;
+
+<span class="code-comment">// Function declarations are fully hoisted</span>
+sayHello(); <span class="code-comment">// "Hello!"</span>
+<span class="code-keyword">function</span> sayHello() {
+    console.log(<span class="code-string">"Hello!"</span>);
+}
+            </div>
+        </section>
+        
+        <section id="coercion-drills">
+            <h2>Coercion Drills</h2>
+            <p>Test your understanding of type coercion with these exercises. Try to guess the result before revealing the answer.</p>
+            
+            <div class="exercise">
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>[] + {}</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(1)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-1">
+                        <p><strong>Result:</strong> <code>"[object Object]"</code></p>
+                        <p><strong>Explanation:</strong> The empty array <code>[]</code> is converted to an empty string <code>""</code>, and the empty object <code>{}</code> is converted to the string <code>"[object Object]"</code>. Then these strings are concatenated.</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>'5' - 3</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(2)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-2">
+                        <p><strong>Result:</strong> <code>2</code></p>
+                        <p><strong>Explanation:</strong> The minus operator converts both operands to numbers. <code>'5'</code> becomes <code>5</code>, and <code>3</code> stays <code>3</code>. Then <code>5 - 3 = 2</code>.</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>null == undefined</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(3)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-3">
+                        <p><strong>Result:</strong> <code>true</code></p>
+                        <p><strong>Explanation:</strong> In JavaScript, <code>null</code> and <code>undefined</code> are only equal to each other (with loose equality) and to no other values.</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>'5' + 2 * '3'</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(4)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-4">
+                        <p><strong>Result:</strong> <code>"56"</code></p>
+                        <p><strong>Explanation:</strong> Multiplication has higher precedence than addition. <code>2 * '3'</code> becomes <code>6</code> (strings converted to numbers). Then <code>'5' + 6</code> becomes <code>"56"</code> (number converted to string and concatenated).</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>!!'false' == !!'true'</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(5)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-5">
+                        <p><strong>Result:</strong> <code>true</code></p>
+                        <p><strong>Explanation:</strong> Both <code>'false'</code> and <code>'true'</code> are non-empty strings, so <code>!!'false'</code> and <code>!!'true'</code> both evaluate to <code>true</code>. Then <code>true == true</code> is <code>true</code>.</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>0 == false</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(6)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-6">
+                        <p><strong>Result:</strong> <code>true</code></p>
+                        <p><strong>Explanation:</strong> With loose equality (<code>==</code>), JavaScript converts types. <code>false</code> is converted to <code>0</code>, and <code>0 == 0</code> is <code>true</code>.</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>[] == ![]</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(7)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-7">
+                        <p><strong>Result:</strong> <code>true</code></p>
+                        <p><strong>Explanation:</strong> <code>![]</code> is <code>false</code> (empty array is truthy, so negated is false). Then <code>[] == false</code> becomes <code>"" == 0</code> (array to string, false to number), and <code>"" == 0</code> becomes <code>0 == 0</code> which is <code>true</code>.</p>
+                    </div>
+                </div>
+                
+                <div class="drill-item">
+                    <div class="drill-question">
+                        <code>NaN === NaN</code>
+                        <button class="toggle-btn" onclick="toggleAnswer(8)">Show Answer</button>
+                    </div>
+                    <div class="drill-answer" id="answer-8">
+                        <p><strong>Result:</strong> <code>false</code></p>
+                        <p><strong>Explanation:</strong> By definition in JavaScript, <code>NaN</code> is not equal to anything, including itself. Use <code>isNaN()</code> or <code>Number.isNaN()</code> to check for NaN.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="refactor-exercise">
+            <h2>Refactor Exercise</h2>
+            <p>Here's a code sample that uses <code>var</code> in ways that can cause issues. Refactor it to use <code>let</code> and <code>const</code> appropriately.</p>
+            
+            <div class="code-block">
+<span class="code-comment">// Original code with var</span>
+<span class="code-keyword">var</span> counter = <span class="code-number">0</span>;
+<span class="code-keyword">var</span> maxCount = <span class="code-number">5</span>;
+
+<span class="code-keyword">for</span> (<span class="code-keyword">var</span> i = <span class="code-number">0</span>; i < maxCount; i++) {
+    <span class="code-keyword">var</span> message = <span class="code-string">"Count: "</span> + i;
+    setTimeout(<span class="code-keyword">function</span>() {
+        console.log(message);
+        counter++;
+    }, <span class="code-number">100</span>);
+}
+
+console.log(<span class="code-string">"Final counter:"</span>, counter);
+            </div>
+            
+            <button onclick="toggleAnswer('refactor')">Show Refactored Solution</button>
+            
+            <div class="drill-answer" id="answer-refactor">
+                <div class="code-block">
+<span class="code-comment">// Refactored code with let/const</span>
+<span class="code-keyword">let</span> counter = <span class="code-number">0</span>;
+<span class="code-keyword">const</span> maxCount = <span class="code-number">5</span>;
+
+<span class="code-keyword">for</span> (<span class="code-keyword">let</span> i = <span class="code-number">0</span>; i < maxCount; i++) {
+    <span class="code-keyword">const</span> message = <span class="code-string">"Count: "</span> + i;
+    setTimeout(<span class="code-keyword">function</span>() {
+        console.log(message);
+        counter++;
+    }, <span class="code-number">100</span>);
+}
+
+<span class="code-comment">// This will still log 0 because setTimeout is asynchronous</span>
+<span class="code-comment">// But each iteration now has its own message variable</span>
+console.log(<span class="code-string">"Final counter:"</span>, counter);
+                </div>
+                
+                <h4>Why these changes?</h4>
+                <ul>
+                    <li><code>maxCount</code> should be <code>const</code> because it doesn't change</li>
+                    <li><code>i</code> should be <code>let</code> to have block scope and avoid closure issues</li>
+                    <li><code>message</code> should be <code>const</code> if it doesn't change in the loop iteration</li>
+                    <li><code>counter</code> stays as <code>let</code> because it gets incremented</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="common-pitfalls">
+            <h2>Common Pitfalls</h2>
+            
+            <div class="definition-grid">
+                <div class="definition-card">
+                    <h4>Accidental Global Variables</h4>
+                    <p>Forgetting to declare a variable with <code>var</code>, <code>let</code>, or <code>const</code> creates a global variable, which can cause bugs.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>NaN Comparisons</h4>
+                    <p><code>NaN === NaN</code> returns <code>false</code>. Use <code>isNaN()</code> or <code>Number.isNaN()</code> instead.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Floating Point Precision</h4>
+                    <p>JavaScript uses floating point math, so <code>0.1 + 0.2 !== 0.3</code>. Use tolerance checks for equality.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Type Coercion Surprises</h4>
+                    <p>Unexpected type conversions can occur with <code>+</code> operator. Be explicit with conversions when needed.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>const ≠ Immutable</h4>
+                    <p><code>const</code> prevents reassignment but doesn't make objects immutable. Use <code>Object.freeze()</code> for that.</p>
+                </div>
+                <div class="definition-card">
+                    <h4>Hoisting Confusion</h4>
+                    <p>Variables declared with <code>var</code> are hoisted and initialized as <code>undefined</code>, which can lead to unexpected behavior.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="typescript-note">
+            <h2>TypeScript Note</h2>
+            <p>TypeScript adds static typing to JavaScript, which helps catch many of these issues at compile time.</p>
+            
+            <div class="code-block">
+<span class="code-comment">// Type annotations prevent type-related bugs</span>
+<span class="code-keyword">let</span> name: string = <span class="code-string">"John"</span>;
+<span class="code-comment">// name = 42; // TypeScript error</span>
+
+<span class="code-comment">// Strict null checks prevent null/undefined errors</span>
+<span class="code-keyword">let</span> age: number | <span class="code-null">undefined</span>;
+<span class="code-comment">// console.log(age.toString()); // TypeScript error without null check</span>
+
+<span class="code-comment">// Type inference works well in most cases</span>
+<span class="code-keyword">const</span> isActive = <span class="code-boolean">true</span>; <span class="code-comment">// TypeScript infers boolean type</span>
+<span class="code-keyword">const</span> scores = [<span class="code-number">95</span>, <span class="code-number">87</span>, <span class="code-number">92</span>]; <span class="code-comment">// TypeScript infers number[]</span>
+
+<span class="code-comment">// Union types allow flexibility with type safety</span>
+<span class="code-keyword">function</span> formatValue(value: string | number) {
+    <span class="code-keyword">if</span> (typeof value === <span class="code-string">"string"</span>) {
+        <span class="code-keyword">return</span> value.toUpperCase();
+    }
+    <span class="code-keyword">return</span> value.toFixed(<span class="code-number">2</span>);
+}
+            </div>
+            
+            <h3>Key TypeScript Features</h3>
+            <ul>
+                <li><strong>Type annotations</strong>: Explicitly declare variable types</li>
+                <li><strong>Type inference</strong>: TypeScript automatically infers types when possible</li>
+                <li><strong>Strict null checks</strong>: <code>null</code> and <code>undefined</code> must be explicitly handled</li>
+                <li><strong>Union types</strong>: Variables can have multiple possible types</li>
+                <li><strong>Type guards</strong>: Runtime checks that narrow types</li>
+            </ul>
+        </section>
+        
+        <section id="cheatsheet">
+            <h2>Types & Coercion Cheat Sheet</h2>
+            
+            <div class="cheatsheet">
+# JavaScript Types & Coercion Cheat Sheet
+
+## Primitive Types
+- string: textual data ("hello")
+- number: numeric values (42, 3.14)
+- boolean: true/false
+- null: intentional absence of value
+- undefined: declared but not assigned
+- symbol: unique identifier (Symbol('id'))
+- bigint: large integers (123n)
+
+## Type Coercion Rules
+
+### To String
+- null → "null"
+- undefined → "undefined"
+- true → "true", false → "false"
+- 123 → "123"
+- [] → "", [1,2] → "1,2"
+- {} → "[object Object]"
+
+### To Number
+- "" → 0, "123" → 123, "hello" → NaN
+- null → 0
+- undefined → NaN
+- true → 1, false → 0
+- [] → 0, [5] → 5, [1,2] → NaN
+
+### To Boolean (Falsy Values)
+- false, 0, -0, 0n, "", null, undefined, NaN
+- Everything else is truthy
+
+## Equality Comparison
+- === (strict): no type conversion
+- == (loose): with type conversion
+- null == undefined → true
+- null == 0 → false
+- "5" == 5 → true
+
+## Variable Declaration
+- var: function scope, hoisted, can redeclare
+- let: block scope, hoisted (TDZ), no redeclare
+- const: block scope, hoisted (TDZ), no reassign
+
+## Common Gotchas
+- 0.1 + 0.2 !== 0.3 (floating point precision)
+- NaN !== NaN (use isNaN() or Number.isNaN())
+- [] == ![] → true (due to multiple coercions)
+- typeof null → "object" (historical bug)
+            </div>
+            
+            <button onclick="downloadCheatsheet()">Download Cheat Sheet</button>
+        </section>
+        
+        <div class="checklist">
+            <h3>What You Should Now Understand</h3>
+            <ul>
+                <li>The 7 primitive types in JavaScript and their characteristics</li>
+                <li>How type coercion works and when it happens</li>
+                <li>The differences between var, let, and const</li>
+                <li>What hoisting is and how it affects variable declarations</li>
+                <li>Common pitfalls with types and variables and how to avoid them</li>
+                <li>How TypeScript helps prevent type-related errors</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>JavaScript Values, Types, and Variables Guide &copy; 2023</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Toggle answer visibility for drills
+        function toggleAnswer(id) {
+            const answer = document.getElementById(`answer-${id}`);
+            answer.classList.toggle('show');
+        }
+        
+        // Download cheatsheet function
+        function downloadCheatsheet() {
+            const cheatsheetContent = `# JavaScript Types & Coercion Cheat Sheet
+
+## Primitive Types
+- string: textual data ("hello")
+- number: numeric values (42, 3.14)
+- boolean: true/false
+- null: intentional absence of value
+- undefined: declared but not assigned
+- symbol: unique identifier (Symbol('id'))
+- bigint: large integers (123n)
+
+## Type Coercion Rules
+
+### To String
+- null → "null"
+- undefined → "undefined"
+- true → "true", false → "false"
+- 123 → "123"
+- [] → "", [1,2] → "1,2"
+- {} → "[object Object]"
+
+### To Number
+- "" → 0, "123" → 123, "hello" → NaN
+- null → 0
+- undefined → NaN
+- true → 1, false → 0
+- [] → 0, [5] → 5, [1,2] → NaN
+
+### To Boolean (Falsy Values)
+- false, 0, -0, 0n, "", null, undefined, NaN
+- Everything else is truthy
+
+## Equality Comparison
+- === (strict): no type conversion
+- == (loose): with type conversion
+- null == undefined → true
+- null == 0 → false
+- "5" == 5 → true
+
+## Variable Declaration
+- var: function scope, hoisted, can redeclare
+- let: block scope, hoisted (TDZ), no redeclare
+- const: block scope, hoisted (TDZ), no reassign
+
+## Common Gotchas
+- 0.1 + 0.2 !== 0.3 (floating point precision)
+- NaN !== NaN (use isNaN() or Number.isNaN())
+- [] == ![] → true (due to multiple coercions)
+- typeof null → "object" (historical bug)`;
+            
+            const blob = new Blob([cheatsheetContent], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'javascript-types-cheatsheet.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Initialize page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
